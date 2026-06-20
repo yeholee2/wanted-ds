@@ -1,0 +1,67 @@
+/* ============================================================
+   Wanted Design System — Spacing, radius, elevation
+   Spacing is a 4px-based scale. Radii mirror the Figma Frame/Modal
+   collections (component 12, modal 14, card 16/20). Shadows are the
+   soft neutral-black elevations used across cards, sheets and popovers.
+   ============================================================ */
+
+:root {
+  /* Spacing scale (4px base) */
+  --space-0: 0px;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 10px;
+  --space-6: 12px;
+  --space-7: 14px;
+  --space-8: 16px;
+  --space-9: 20px;
+  --space-10: 24px;
+  --space-11: 28px;
+  --space-12: 32px;
+  --space-14: 40px;
+  --space-16: 48px;
+  --space-20: 64px;
+  --space-24: 80px;
+
+  /* Radius scale */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;   /* default control / chip */
+  --radius-lg: 14px;   /* card */
+  --radius-xl: 16px;
+  --radius-2xl: 20px;  /* modal / large surface */
+  --radius-3xl: 28px;
+  --radius-full: 9999px;
+
+  /* Elevation — soft neutral shadows (light theme) */
+  --shadow-emphasize: 0 0 4px 0 rgba(0,0,0,0.08);
+  --shadow-normal: 0 1px 4px 0 rgba(0,0,0,0.08), 0 0 1px 0 rgba(0,0,0,0.04);
+  --shadow-strong: 0 2px 8px 0 rgba(0,0,0,0.12), 0 0 1px 0 rgba(0,0,0,0.04);
+  --shadow-heavy: 0 6px 16px 0 rgba(0,0,0,0.12), 0 0 2px 0 rgba(0,0,0,0.08);
+  --shadow-overlay: 0 8px 28px 0 rgba(23,23,23,0.10), 0 1px 4px 0 rgba(23,23,23,0.06);
+
+  /* Hairline border helper (uses the semantic line token) */
+  --border-hairline: 1px solid var(--line-normal-normal);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1); /* @kind other */
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1); /* @kind other */
+  --duration-fast: 120ms; /* @kind other */
+  --duration-normal: 200ms; /* @kind other */
+  --duration-slow: 320ms; /* @kind other */
+
+  /* Content widths (from Modal collection) */
+  --width-content-min: 320px;
+  --width-content-normal: 400px;
+  --width-content-max: 1060px;
+}
+
+:root[data-theme="dark"], .dark {
+  --shadow-emphasize: 0 0 4px 0 rgba(0,0,0,0.32);
+  --shadow-normal: 0 1px 4px 0 rgba(0,0,0,0.40), 0 0 1px 0 rgba(0,0,0,0.32);
+  --shadow-strong: 0 2px 8px 0 rgba(0,0,0,0.48), 0 0 1px 0 rgba(0,0,0,0.32);
+  --shadow-heavy: 0 6px 16px 0 rgba(0,0,0,0.56), 0 0 2px 0 rgba(0,0,0,0.40);
+  --shadow-overlay: 0 8px 28px 0 rgba(0,0,0,0.60), 0 1px 4px 0 rgba(0,0,0,0.40);
+}

@@ -1,0 +1,32 @@
+<!-- @dsCard group="Brand" viewport="700x210" name="Logo" subtitle="Wanted symbol + wordmark · single-path, recolorable" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin:0; padding:24px; background:var(--background-normal-normal); font-family:var(--font-base); }
+  .tag { font:var(--weight-semibold) var(--label-2-size)/1 var(--font-base); color:var(--label-alternative); margin-bottom:12px; }
+  .row { display:flex; gap:30px; align-items:center; flex-wrap:wrap; margin-bottom:22px; }
+  .row svg { display:block; height:38px; width:auto; }
+  .row.wm svg { height:28px; }
+  .dark { background:var(--cool-neutral-15); border-radius:var(--radius-lg); padding:20px 26px; display:flex; gap:30px; align-items:center; color:#fff; }
+  .dark svg { display:block; width:auto; }
+</style></head>
+<body>
+<div class="tag">PRIMARY · Wanted Blue</div>
+<div class="row wm" style="color:var(--primary-normal)" id="primary"></div>
+<div class="tag">REVERSED · white on ink</div>
+<div class="dark" id="rev"></div>
+<script>
+  Promise.all([
+    fetch('../assets/logo/wanted-symbol.svg').then(r=>r.text()),
+    fetch('../assets/logo/wanted-wordmark.svg').then(r=>r.text()),
+  ]).then(([sym, wm])=>{
+    const set = (el, h) => {
+      el.innerHTML = sym.replace('<svg','<svg style="height:'+h+'px;width:auto;display:block"')
+                   + wm.replace('<svg','<svg style="height:'+(h*0.74)+'px;width:auto;display:block"');
+    };
+    set(document.getElementById('primary'), 38);
+    set(document.getElementById('rev'), 34);
+  });
+</script>
+</body></html>

@@ -1,0 +1,33 @@
+<!-- @dsCard group="Colors" viewport="700x190" name="Ink & Neutrals" subtitle="Layered label opacities + cool-neutral surfaces" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin:0; padding:18px; background:var(--background-normal-normal); }
+  .grp { margin-bottom:14px; }
+  .h { font:var(--weight-semibold) var(--label-2-size)/1 var(--font-base); color:var(--label-alternative); margin-bottom:8px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  .sw { width:104px; }
+  .chip { height:44px; border-radius:var(--radius-sm); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .name { font:var(--weight-semibold) var(--caption-2-size)/1.4 var(--font-base); color:var(--label-normal); margin-top:5px; }
+  .v { font:var(--weight-medium) var(--caption-2-size)/1.4 var(--font-mono); color:var(--label-alternative); }
+</style></head>
+<body>
+<div class="grp"><div class="h">LABEL (text ink — opacity ramp on #2E2F33 / near-black)</div>
+<div class="row">
+  <div class="sw"><div class="chip" style="background:var(--label-strong)"></div><div class="name">Strong</div><div class="v">#000</div></div>
+  <div class="sw"><div class="chip" style="background:var(--label-normal)"></div><div class="name">Normal</div><div class="v">#171717</div></div>
+  <div class="sw"><div class="chip" style="background:var(--label-neutral)"></div><div class="name">Neutral</div><div class="v">88%</div></div>
+  <div class="sw"><div class="chip" style="background:var(--label-alternative)"></div><div class="name">Alternative</div><div class="v">61%</div></div>
+  <div class="sw"><div class="chip" style="background:var(--label-assistive)"></div><div class="name">Assistive</div><div class="v">28%</div></div>
+  <div class="sw"><div class="chip" style="background:var(--label-disable)"></div><div class="name">Disable</div><div class="v">16%</div></div>
+</div></div>
+<div class="grp"><div class="h">COOL NEUTRAL (surfaces & lines)</div>
+<div class="row">
+  <div class="sw"><div class="chip" style="background:var(--cool-neutral-50)"></div><div class="name">50</div><div class="v">#70737C</div></div>
+  <div class="sw"><div class="chip" style="background:var(--cool-neutral-80)"></div><div class="name">80</div><div class="v">#AEB0B6</div></div>
+  <div class="sw"><div class="chip" style="background:var(--cool-neutral-96)"></div><div class="name">96</div><div class="v">#E1E2E4</div></div>
+  <div class="sw"><div class="chip" style="background:var(--cool-neutral-98)"></div><div class="name">98</div><div class="v">#F4F4F5</div></div>
+  <div class="sw"><div class="chip" style="background:var(--cool-neutral-99)"></div><div class="name">99</div><div class="v">#F7F7F8</div></div>
+</div></div>
+</body></html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wanted App — Standalone</title>
+<link rel="stylesheet" href="../../styles.css" />
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin: 0; background: var(--background-normal-alternative); font-family: var(--font-base); }
+  .stage { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+  .phone { width: 390px; height: 800px; background: var(--background-normal-normal); border-radius: 40px; overflow: hidden; position: relative;
+           box-shadow: 0 24px 60px rgba(0,0,0,.18), 0 0 0 10px #111418, 0 0 0 11px #2a2d31; }
+  .screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .toast { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 50;
+           background: var(--inverse-background); color: var(--inverse-label); padding: 12px 18px; border-radius: var(--radius-full);
+           font: var(--weight-semibold) var(--label-1-size)/1 var(--font-base); box-shadow: var(--shadow-overlay); white-space: nowrap;
+           opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+</style>
+</head>
+<body>
+<div class="stage"><div class="phone"><div id="root"></div></div></div>
+
+<!-- Inline the Wanted logo SVG so it works without a server -->
+<script>
+window.__wantedLogo = '<svg xmlns="http://www.w3.org/2000/svg" width="1272" height="869" viewBox="0 0 1272 869" fill="none"><path d="M 442 869 C 477 869 508 841 508 797 L 508 457 L 413 457 L 413 716 C 413 724 406 726 401 721 L 147 470 C 141 463 144 457 153 457 L 781 457 L 781 362 L 73 362 C 28 362 0 393 0 429 C 0 446 7 464 24 481 L 389 846 C 405 863 424 869 442 869 Z M 1026 853 C 1161 853 1272 742 1272 607 C 1272 472 1161 362 1026 362 L 876 362 L 876 457 L 1026 457 C 1107 457 1177 523 1177 607 C 1177 691 1108 758 1026 758 C 944 758 876 689 876 607 L 876 82 C 876 35 840 0 794 0 L 496 0 C 448 0 413 36 413 83 L 413 362 L 508 362 L 508 106 C 508 100 512 95 518 95 L 770 95 C 776 95 781 100 781 106 L 781 607 C 781 742 891 853 1026 853 Z" fill="currentColor" fill-rule="nonzero"></path></svg>';
+
+window.WANTED_JOBS = [
+  { id: 1, role: '프로덕트 디자이너', company: '토스', logo: 'T', location: '서울 강남구', career: '경력 3~7년',
+    type: '정규직', reward: '합격축하금 200만원', badges: ['정규직'], accent: 'violet', tags: ['Figma','디자인시스템','B2C'],
+    bookmarked: false, dday: 'D-7', match: 92, applicants: 48 },
+  { id: 2, role: '프론트엔드 개발자', company: '당근', logo: 'C', location: '서울 서초구', career: '경력 5년 이상',
+    type: '정규직', reward: '합격축하금 100만원', badges: ['정규직','신입가능'], accent: 'primary', tags: ['React','TypeScript','Next.js'],
+    bookmarked: true, dday: '상시', match: 88, applicants: 132 },
+  { id: 3, role: 'AI 리서치 엔지니어', company: '네이버', logo: 'N', location: '경기 성남시', career: '경력 무관',
+    type: '정규직', reward: '합격축하금 300만원', badges: ['정규직'], accent: 'cyan', tags: ['Python','LLM','PyTorch'],
+    bookmarked: false, dday: 'D-3', match: 81, applicants: 64 },
+  { id: 4, role: '그로스 마케터', company: '쿠팡', logo: 'C', location: '서울 송파구', career: '경력 2~5년',
+    type: '정규직', reward: '합격축하금 150만원', badges: ['정규직'], accent: 'lime', tags: ['Growth','퍼포먼스','데이터'],
+    bookmarked: false, dday: 'D-14', match: 76, applicants: 27 },
+  { id: 5, role: '백엔드 개발자', company: '배달의민족', logo: 'B', location: '서울 송파구', career: '경력 3년 이상',
+    type: '정규직', reward: '합격축하금 100만원', badges: ['정규직'], accent: 'primary', tags: ['Java','Spring','MSA'],
+    bookmarked: false, dday: 'D-5', match: 84, applicants: 91 },
+];
+
+window.WANTED_CATEGORIES = [
+  { value: 'all', label: '전체', icon: null },
+  { value: 'dev', label: '개발', icon: 'code' },
+  { value: 'design', label: '디자인', icon: 'palette' },
+  { value: 'pm', label: '기획·PM', icon: 'document' },
+  { value: 'marketing', label: '마케팅', icon: 'megaphone' },
+  { value: 'data', label: '데이터', icon: 'storage' },
+];
+</script>
+
+<script type="text/babel" data-presets="react">
+// ── JobCard ──────────────────────────────────────────────────────────────────
+const { Card, Avatar, Badge, IconButton, Icon, Chip, Button, Tag, Divider, AvatarGroup, BottomNavigation } = window.WantedDesignSystem_301682;
+
+function JobCard({ job, onOpen, onToggleSave }) {
+  return (
+    <Card elevation="border" padding={16} interactive onClick={() => onOpen && onOpen(job)} style={{ position: 'relative' }}>
+      <div style={{ display: 'flex', gap: 12 }}>
+        <Avatar type="company" name={job.logo} size="large" />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+            <span style={{ font: 'var(--weight-medium) var(--label-1-size)/1.4 var(--font-base)', color: 'var(--label-alternative)' }}>{job.company}</span>
+            <div onClick={(e) => { e.stopPropagation(); onToggleSave && onToggleSave(job); }}>
+              <IconButton icon={job.bookmarked ? 'bookmark-fill' : 'bookmark'} size="small"
+                aria-label="저장" style={{ color: job.bookmarked ? 'var(--primary-normal)' : 'var(--label-assistive)' }} />
+            </div>
+          </div>
+          <div style={{ font: 'var(--weight-bold) var(--headline-1-size)/1.4 var(--font-base)', color: 'var(--label-normal)', margin: '1px 0 6px', letterSpacing: '-0.002em' }}>{job.role}</div>
+          <div style={{ font: 'var(--weight-medium) var(--body-2-size)/1.4 var(--font-base)', color: 'var(--label-alternative)' }}>{job.location} · {job.career}</div>
+        </div>
+      </div>
+      <div style={{ display: 'flex', gap: 6, marginTop: 12, flexWrap: 'wrap' }}>
+        {job.badges.map((b, i) => <Badge key={i} color={i === 0 ? 'neutral' : 'cautionary'}>{b}</Badge>)}
+        <Badge color={job.accent}>{job.reward}</Badge>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 12, paddingTop: 12, boxShadow: 'inset 0 1px 0 0 var(--line-normal-alternative)' }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, font: 'var(--weight-semibold) var(--caption-1-size)/1 var(--font-base)', color: 'var(--primary-normal)' }}>
+          <Icon name="sparkle-fill" size={14} /> 매칭 {job.match}%
+        </span>
+        <span style={{ font: 'var(--weight-medium) var(--caption-1-size)/1 var(--font-base)', color: 'var(--label-assistive)' }}>지원 {job.applicants}</span>
+        <span style={{ marginLeft: 'auto', font: 'var(--weight-bold) var(--caption-1-size)/1 var(--font-base)', color: job.dday === '상시' ? 'var(--label-alternative)' : 'var(--status-negative)' }}>{job.dday}</span>
+      </div>
+    </Card>
+  );
+}
+
+// ── HomeScreen ───────────────────────────────────────────────────────────────
+function LogoMark() {
+  const svg = window.__wantedLogo || '';
+  if (!svg) return <span style={{ width: 70, height: 20 }} />;
+  return <span style={{ color: 'var(--primary-normal)', display: 'inline-flex', height: 20 }}
+    dangerouslySetInnerHTML={{ __html: svg.replace('<svg', '<svg style="height:20px;width:auto;display:block"') }} />;
+}
+
+function HomeScreen({ jobs, onOpen, onToggleSave }) {
+  const [cat, setCat] = React.useState('all');
+  const cats = window.WANTED_CATEGORIES;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--background-normal-alternative)' }}>
+      <div style={{ background: 'var(--background-normal-normal)', padding: '12px 16px 8px', flexShrink: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 36 }}>
+          <span style={{ display: 'inline-flex' }}><LogoMark /></span>
+          <div style={{ display: 'flex', gap: 2 }}>
+            <IconButton icon="bell" aria-label="알림" />
+            <IconButton icon="bubble" aria-label="메시지" />
+          </div>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 44, padding: '0 14px', marginTop: 8,
+          background: 'var(--fill-normal)', borderRadius: 'var(--radius-full)' }}>
+          <Icon name="search" size={20} style={{ color: 'var(--label-alternative)' }} />
+          <span style={{ font: 'var(--weight-medium) var(--body-2-size)/1 var(--font-base)', color: 'var(--label-alternative)' }}>직무, 회사, 스킬 검색</span>
+        </div>
+        <div style={{ display: 'flex', gap: 8, marginTop: 12, overflowX: 'auto', paddingBottom: 2 }}>
+          {cats.map((c) => (
+            <div key={c.value} style={{ flexShrink: 0 }}>
+              <Chip active={cat === c.value} leadingIcon={c.icon || undefined} onClick={() => setCat(c.value)}>{c.label}</Chip>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{ flex: 1, overflowY: 'auto', padding: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 12 }}>
+          <Icon name="sparkle-fill" size={18} style={{ color: 'var(--violet-50)' }} />
+          <span style={{ font: 'var(--weight-bold) var(--heading-2-size)/1.3 var(--font-base)', color: 'var(--label-normal)', letterSpacing: '-0.012em' }}>회원님을 위한 추천</span>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {jobs.map((j) => <JobCard key={j.id} job={j} onOpen={onOpen} onToggleSave={onToggleSave} />)}
+        </div>
+        <div style={{ height: 8 }} />
+      </div>
+    </div>
+  );
+}
+
+// ── JobDetailScreen ──────────────────────────────────────────────────────────
+function DetailRow({ icon, label, value }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0' }}>
+      <Icon name={icon} size={20} style={{ color: 'var(--label-alternative)' }} />
+      <span style={{ flex: 1, font: 'var(--weight-medium) var(--body-2-size)/1.4 var(--font-base)', color: 'var(--label-alternative)' }}>{label}</span>
+      <span style={{ font: 'var(--weight-semibold) var(--body-2-size)/1.4 var(--font-base)', color: 'var(--label-normal)' }}>{value}</span>
+    </div>
+  );
+}
+
+function SectionTitle({ children }) {
+  return <div style={{ font: 'var(--weight-bold) var(--heading-2-size)/1.4 var(--font-base)', color: 'var(--label-normal)', letterSpacing: '-0.012em', marginBottom: 6 }}>{children}</div>;
+}
+
+function JobDetailScreen({ job, onBack, onApply, applied, onToggleSave }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--background-normal-normal)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 52, padding: '0 6px 0 4px', flexShrink: 0, boxShadow: 'inset 0 -1px 0 0 var(--line-normal-alternative)' }}>
+        <IconButton icon="arrow-left" aria-label="뒤로" onClick={onBack} />
+        <div style={{ display: 'flex' }}>
+          <IconButton icon={job.bookmarked ? 'bookmark-fill' : 'bookmark'} aria-label="저장" onClick={() => onToggleSave(job)} style={{ color: job.bookmarked ? 'var(--primary-normal)' : undefined }} />
+          <IconButton icon="share" aria-label="공유" />
+        </div>
+      </div>
+      <div style={{ flex: 1, overflowY: 'auto', padding: '20px 16px 24px' }}>
+        <Avatar type="company" name={job.logo} size="xxlarge" />
+        <div style={{ font: 'var(--weight-bold) var(--title-3-size)/1.34 var(--font-base)', color: 'var(--label-normal)', letterSpacing: '-0.023em', margin: '14px 0 6px' }}>{job.role}</div>
+        <div style={{ font: 'var(--weight-medium) var(--body-1-size)/1.4 var(--font-base)', color: 'var(--label-alternative)' }}>{job.company} · {job.location}</div>
+        <div style={{ display: 'flex', gap: 6, marginTop: 12, flexWrap: 'wrap' }}>
+          <Badge color="neutral">{job.type}</Badge>
+          <Badge color={job.accent} variant="weak">{job.reward}</Badge>
+          <Badge color="negative">{job.dday}</Badge>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 16, padding: '12px 14px', background: 'var(--violet-95)', borderRadius: 'var(--radius-md)' }}>
+          <Icon name="sparkle-fill" size={20} style={{ color: 'var(--violet-50)' }} />
+          <span style={{ font: 'var(--weight-semibold) var(--body-2-size)/1.4 var(--font-base)', color: 'var(--violet-45)' }}>회원님과 {job.match}% 일치하는 포지션이에요</span>
+        </div>
+        <Divider style={{ margin: '20px 0' }} />
+        <SectionTitle>모집 정보</SectionTitle>
+        <DetailRow icon="business-bag" label="경력" value={job.career} />
+        <DetailRow icon="location" label="근무지" value={job.location} />
+        <DetailRow icon="coins" label="합격 보상금" value={job.reward.replace('합격축하금 ', '')} />
+        <DetailRow icon="clock" label="마감" value={job.dday} />
+        <Divider style={{ margin: '20px 0' }} />
+        <SectionTitle>주요 업무</SectionTitle>
+        <ul style={{ margin: '4px 0 0', paddingLeft: 18, font: 'var(--weight-medium) var(--body-1-size)/1.625 var(--font-base)', color: 'var(--label-neutral)' }}>
+          <li>핵심 사용자 경험을 설계하고 개선합니다.</li>
+          <li>데이터와 사용자 리서치를 바탕으로 의사결정합니다.</li>
+          <li>개발·기획 동료와 긴밀하게 협업합니다.</li>
+        </ul>
+        <Divider style={{ margin: '20px 0' }} />
+        <SectionTitle>기술 스택</SectionTitle>
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 4 }}>
+          {job.tags.map((t) => <Tag key={t}>{t}</Tag>)}
+        </div>
+        <Divider style={{ margin: '20px 0' }} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <AvatarGroup size="small" max={4} avatars={[{name:'제'},{name:'유'},{name:'준'},{name:'민'},{name:'수'}]} />
+          <span style={{ font: 'var(--weight-medium) var(--body-2-size)/1.4 var(--font-base)', color: 'var(--label-alternative)' }}>지인 {job.applicants}명이 함께 보고 있어요</span>
+        </div>
+      </div>
+      <div style={{ display: 'flex', gap: 10, padding: '12px 16px', flexShrink: 0, background: 'var(--background-normal-normal)', boxShadow: '0 -1px 0 0 var(--line-normal-alternative)', paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
+        <IconButton icon="bubble" variant="outlined" size="large" aria-label="문의" />
+        <Button color="primary" size="large" fullWidth disabled={applied} onClick={onApply}>
+          {applied ? '지원 완료' : '지원하기'}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+// ── App shell ────────────────────────────────────────────────────────────────
+function App() {
+  const [jobs, setJobs] = React.useState(window.WANTED_JOBS.map(j => ({ ...j })));
+  const [route, setRoute] = React.useState({ name: 'home' });
+  const [nav, setNav] = React.useState('home');
+  const [applied, setApplied] = React.useState({});
+  const [toast, setToast] = React.useState('');
+  const tRef = React.useRef();
+
+  function flash(msg) {
+    setToast(msg); clearTimeout(tRef.current);
+    tRef.current = setTimeout(() => setToast(''), 1800);
+  }
+  function toggleSave(job) {
+    setJobs(js => js.map(j => j.id === job.id ? { ...j, bookmarked: !j.bookmarked } : j));
+    if (route.name === 'detail') setRoute(r => ({ ...r, job: { ...r.job, bookmarked: !r.job.bookmarked } }));
+    flash(job.bookmarked ? '저장을 취소했어요' : '관심 공고에 저장했어요');
+  }
+  function openJob(job) { setRoute({ name: 'detail', job: jobs.find(j => j.id === job.id) }); }
+  function apply() {
+    setApplied(a => ({ ...a, [route.job.id]: true }));
+    flash('지원이 완료되었어요 🎉');
+  }
+
+  const showNav = route.name === 'home';
+  return (
+    <div className="screen">
+      <div style={{ flex: 1, minHeight: 0, position: 'relative' }}>
+        {route.name === 'home' && (
+          <HomeScreen jobs={jobs} onOpen={openJob} onToggleSave={toggleSave} />
+        )}
+        {route.name === 'detail' && (
+          <JobDetailScreen job={route.job} applied={!!applied[route.job.id]}
+            onBack={() => setRoute({ name: 'home' })} onApply={apply} onToggleSave={toggleSave} />
+        )}
+      </div>
+      {showNav && (
+        <BottomNavigation value={nav} onChange={setNav} items={[
+          { value: 'home', label: '홈', icon: 'home', activeIcon: 'home-fill' },
+          { value: 'jobs', label: '포지션', icon: 'business-bag', activeIcon: 'business-bag-fill' },
+          { value: 'social', label: '커리어', icon: 'persons', activeIcon: 'persons-fill' },
+          { value: 'alarm', label: '알림', icon: 'bell', activeIcon: 'bell-fill' },
+          { value: 'my', label: '마이', icon: 'person', activeIcon: 'person-fill' },
+        ]} />
+      )}
+      <div className={'toast' + (toast ? ' show' : '')}>{toast}</div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

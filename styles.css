@@ -1,0 +1,10 @@
+/* ============================================================
+   Wanted Design System — global entry point.
+   Consumers link THIS file only. Imports the full token + font closure.
+   ============================================================ */
+
+@import "./tokens/fonts.css";
+@import "./fig-tokens.css";        /* Figma Variables: atomic + semantic colors, theme modes */
+@import "./tokens/typography.css"; /* type scale + roles */
+@import "./tokens/layout.css";     /* spacing, radius, elevation, motion */
+@import "./tokens/base.css";       /* light reset + body defaults */

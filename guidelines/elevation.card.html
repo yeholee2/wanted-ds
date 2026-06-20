@@ -1,0 +1,20 @@
+<!-- @dsCard group="Spacing" viewport="700x170" name="Elevation" subtitle="Soft low-opacity black shadows for elevation" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin:0; padding:24px; background:var(--background-normal-alternative); font-family:var(--font-base); }
+  .row { display:flex; gap:24px; flex-wrap:wrap; }
+  .col { text-align:center; }
+  .box { width:120px; height:72px; background:#fff; border-radius:var(--radius-lg); }
+  .n { font:var(--weight-semibold) var(--caption-1-size)/1.4 var(--font-base); color:var(--label-normal); margin-top:10px; }
+</style></head>
+<body>
+<div class="row">
+  <div class="col"><div class="box" style="box-shadow:var(--shadow-emphasize)"></div><div class="n">emphasize</div></div>
+  <div class="col"><div class="box" style="box-shadow:var(--shadow-normal)"></div><div class="n">normal</div></div>
+  <div class="col"><div class="box" style="box-shadow:var(--shadow-strong)"></div><div class="n">strong</div></div>
+  <div class="col"><div class="box" style="box-shadow:var(--shadow-heavy)"></div><div class="n">heavy</div></div>
+  <div class="col"><div class="box" style="box-shadow:var(--shadow-overlay)"></div><div class="n">overlay</div></div>
+</div>
+</body></html>

@@ -1,0 +1,20 @@
+/* ============================================================
+   Wanted Design System — light base reset.
+   Sets the default surface + label colors and the base typeface.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: var(--body-1-size);
+  line-height: var(--body-1-line);
+  letter-spacing: var(--body-1-tracking);
+  color: var(--label-normal);
+  background: var(--background-normal-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--blue-90); color: var(--label-strong); }

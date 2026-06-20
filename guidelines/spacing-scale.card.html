@@ -1,0 +1,20 @@
+<!-- @dsCard group="Spacing" viewport="700x150" name="Spacing Scale" subtitle="4px base — 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin:0; padding:20px; background:var(--background-normal-normal); font-family:var(--font-base); }
+  .row { display:flex; align-items:flex-end; gap:18px; }
+  .col { text-align:center; }
+  .bar { background:var(--primary-normal); border-radius:2px; width:100%; }
+  .n { font:var(--weight-semibold) var(--caption-1-size)/1.4 var(--font-base); color:var(--label-normal); margin-top:8px; }
+  .v { font:var(--weight-medium) var(--caption-2-size)/1.2 var(--font-mono); color:var(--label-alternative); }
+</style></head>
+<body>
+<div class="row" id="r"></div>
+<script>
+  const steps = [[4,'2'],[8,'4'],[12,'6'],[16,'8'],[24,'10'],[32,'12'],[40,'14'],[48,'16'],[64,'20']];
+  document.getElementById('r').innerHTML = steps.map(([px,t]) =>
+    `<div class="col" style="width:${Math.max(px,18)}px"><div class="bar" style="height:${px}px"></div><div class="n">${px}</div><div class="v">--space-${t}</div></div>`).join('');
+</script>
+</body></html>

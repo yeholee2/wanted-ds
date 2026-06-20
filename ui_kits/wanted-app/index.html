@@ -1,0 +1,89 @@
+<!-- @dsCard group="Wanted App" viewport="390x720" name="Wanted App" subtitle="Mobile job-discovery — home feed, job detail, apply flow" -->
+<!-- @startingPoint section="Wanted App" subtitle="Mobile job-discovery app" viewport="390x844" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wanted App</title>
+<link rel="stylesheet" href="../../styles.css" />
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin: 0; background: var(--background-normal-alternative); font-family: var(--font-base); }
+  .stage { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+  .phone { width: 390px; height: 800px; background: var(--background-normal-normal); border-radius: 40px; overflow: hidden; position: relative;
+           box-shadow: 0 24px 60px rgba(0,0,0,.18), 0 0 0 10px #111418, 0 0 0 11px #2a2d31; }
+  .screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .toast { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 50;
+           background: var(--inverse-background); color: var(--inverse-label); padding: 12px 18px; border-radius: var(--radius-full);
+           font: var(--weight-semibold) var(--label-1-size)/1 var(--font-base); box-shadow: var(--shadow-overlay); white-space: nowrap;
+           opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+</style>
+</head>
+<body>
+<div class="stage"><div class="phone"><div id="root"></div></div></div>
+
+<script src="data.js"></script>
+<script type="text/babel" data-presets="react" src="JobCard.jsx"></script>
+<script type="text/babel" data-presets="react" src="HomeScreen.jsx"></script>
+<script type="text/babel" data-presets="react" src="JobDetailScreen.jsx"></script>
+<script type="text/babel" data-presets="react">
+const { BottomNavigation } = window.WantedDesignSystem_301682;
+
+function App() {
+  const [jobs, setJobs] = React.useState(window.WANTED_JOBS.map(j => ({ ...j })));
+  const [route, setRoute] = React.useState({ name: 'home' });
+  const [nav, setNav] = React.useState('home');
+  const [applied, setApplied] = React.useState({});
+  const [toast, setToast] = React.useState('');
+  const tRef = React.useRef();
+
+  function flash(msg) {
+    setToast(msg); clearTimeout(tRef.current);
+    tRef.current = setTimeout(() => setToast(''), 1800);
+  }
+  function toggleSave(job) {
+    setJobs(js => js.map(j => j.id === job.id ? { ...j, bookmarked: !j.bookmarked } : j));
+    if (route.name === 'detail') setRoute(r => ({ ...r, job: { ...r.job, bookmarked: !r.job.bookmarked } }));
+    flash(job.bookmarked ? '저장을 취소했어요' : '관심 공고에 저장했어요');
+  }
+  function openJob(job) { setRoute({ name: 'detail', job: jobs.find(j => j.id === job.id) }); }
+  function apply() {
+    setApplied(a => ({ ...a, [route.job.id]: true }));
+    flash('지원이 완료되었어요 🎉');
+  }
+
+  const showNav = route.name === 'home';
+  return (
+    <div className="screen">
+      <div style={{ flex: 1, minHeight: 0, position: 'relative' }}>
+        {route.name === 'home' && (
+          <HomeScreen jobs={jobs} onOpen={openJob} onToggleSave={toggleSave} />
+        )}
+        {route.name === 'detail' && (
+          <JobDetailScreen job={route.job} applied={!!applied[route.job.id]}
+            onBack={() => setRoute({ name: 'home' })} onApply={apply} onToggleSave={toggleSave} />
+        )}
+      </div>
+      {showNav && (
+        <BottomNavigation value={nav} onChange={setNav} items={[
+          { value: 'home', label: '홈', icon: 'home', activeIcon: 'home-fill' },
+          { value: 'jobs', label: '포지션', icon: 'business-bag', activeIcon: 'business-bag-fill' },
+          { value: 'social', label: '커리어', icon: 'persons', activeIcon: 'persons-fill' },
+          { value: 'alarm', label: '알림', icon: 'bell', activeIcon: 'bell-fill' },
+          { value: 'my', label: '마이', icon: 'person', activeIcon: 'person-fill' },
+        ]} />
+      )}
+      <div className={'toast' + (toast ? ' show' : '')}>{toast}</div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

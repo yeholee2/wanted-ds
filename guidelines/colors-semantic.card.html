@@ -1,0 +1,21 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Status & Semantic" subtitle="Positive · Negative · Cautionary + tinted backgrounds" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin:0; padding:18px; background:var(--background-normal-normal); }
+  .row { display:flex; gap:12px; flex-wrap:wrap; }
+  .sw { width:150px; }
+  .chip { height:48px; border-radius:var(--radius-md); display:flex; align-items:center; padding:0 12px; font:var(--weight-semibold) var(--label-1-size)/1 var(--font-base); }
+  .name { font:var(--weight-semibold) var(--caption-1-size)/1.4 var(--font-base); color:var(--label-normal); margin-top:6px; }
+  .hex { font:var(--weight-medium) var(--caption-2-size)/1.4 var(--font-mono); color:var(--label-alternative); }
+</style></head>
+<body>
+<div class="row">
+  <div class="sw"><div class="chip" style="background:var(--status-positive);color:#fff">Positive</div><div class="name">positive</div><div class="hex">#00BF40</div></div>
+  <div class="sw"><div class="chip" style="background:var(--status-negative);color:#fff">Negative</div><div class="name">negative</div><div class="hex">#FF4242</div></div>
+  <div class="sw"><div class="chip" style="background:var(--status-cautionary);color:#fff">Cautionary</div><div class="name">cautionary</div><div class="hex">#FF9200</div></div>
+  <div class="sw"><div class="chip" style="background:var(--green-95);color:var(--green-40)">완료</div><div class="name">positive bg</div><div class="hex">#D9FFE6</div></div>
+  <div class="sw"><div class="chip" style="background:var(--red-95);color:var(--red-40)">오류</div><div class="name">negative bg</div><div class="hex">#FEECEC</div></div>
+</div>
+</body></html>

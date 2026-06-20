@@ -1,0 +1,61 @@
+<!-- @dsCard group="Components" viewport="700x340" name="Display" subtitle="Avatar · AvatarGroup · Divider · Card" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin: 0; padding: 24px; background: var(--background-normal-alternative); }
+  .wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+  .row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .lbl { width: 80px; font: var(--weight-semibold) var(--label-2-size)/1 var(--font-base); color: var(--label-alternative); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+  const { Avatar, AvatarGroup, Divider, Card, Badge, IconButton } = window.WantedDesignSystem_301682;
+  function Demo() {
+    return (
+      <div className="wrap">
+        <div>
+          <div className="row"><span className="lbl">Person</span>
+            <Avatar size="small" name="제" /><Avatar size="medium" name="유" /><Avatar size="large" /><Avatar size="xlarge" name="민" />
+          </div>
+          <div className="row"><span className="lbl">Company</span>
+            <Avatar type="company" size="small" name="N" /><Avatar type="company" size="medium" name="K" /><Avatar type="company" size="large" />
+          </div>
+          <div className="row"><span className="lbl">Group</span>
+            <AvatarGroup max={3} avatars={[{name:'제'},{name:'유'},{name:'준'},{name:'민'},{name:'수'}]} />
+          </div>
+          <div className="row"><span className="lbl">Divider</span>
+            <span style={{font:'var(--body-2-size) var(--font-base)',color:'var(--label-neutral)'}}>A</span>
+            <Divider vertical style={{height:20}} />
+            <span style={{font:'var(--body-2-size) var(--font-base)',color:'var(--label-neutral)'}}>B</span>
+          </div>
+        </div>
+        <Card elevation="normal" interactive style={{width:300}}>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start'}}>
+            <Avatar type="company" size="large" name="T" />
+            <IconButton icon="bookmark" aria-label="저장" />
+          </div>
+          <h3 style={{margin:'12px 0 4px',font:'var(--weight-bold) var(--heading-2-size)/1.4 var(--font-base)',color:'var(--label-normal)'}}>프로덕트 디자이너</h3>
+          <p style={{margin:0,font:'var(--body-2-size) var(--font-base)',color:'var(--label-alternative)'}}>토스 · 서울 강남구</p>
+          <Divider style={{margin:'14px 0'}} />
+          <div style={{display:'flex',gap:6}}>
+            <Badge color="primary">정규직</Badge>
+            <Badge color="cautionary">신입</Badge>
+            <Badge color="violet">합격축하금 100만원</Badge>
+          </div>
+        </Card>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script>
+</body>
+</html>

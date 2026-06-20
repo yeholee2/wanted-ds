@@ -1,0 +1,57 @@
+<!-- @dsCard group="Components" viewport="700x340" name="Buttons" subtitle="Solid · outlined · text · icon — 3 sizes, 3 colors" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin: 0; padding: 24px; background: var(--background-normal-normal); }
+  .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .lbl { width: 64px; font: var(--weight-medium) var(--caption-1-size)/1 var(--font-base); color: var(--label-alternative); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+  const { Button, IconButton } = window.WantedDesignSystem_301682;
+  function Demo() {
+    return (
+      <div>
+        <div className="row"><span className="lbl">Solid</span>
+          <Button color="primary">지원하기</Button>
+          <Button color="assistive">저장</Button>
+          <Button color="negative">삭제</Button>
+          <Button color="primary" disabled>지원하기</Button>
+        </div>
+        <div className="row"><span className="lbl">Outlined</span>
+          <Button variant="outlined" color="primary" leadingIcon="bookmark">북마크</Button>
+          <Button variant="outlined" color="assistive">팔로우</Button>
+          <Button variant="outlined" color="negative">신고</Button>
+        </div>
+        <div className="row"><span className="lbl">Text</span>
+          <Button variant="text" color="primary" trailingIcon="chevron-right">더보기</Button>
+          <Button variant="text" color="assistive">취소</Button>
+        </div>
+        <div className="row"><span className="lbl">Sizes</span>
+          <Button size="large" color="primary">Large</Button>
+          <Button size="medium" color="primary">Medium</Button>
+          <Button size="small" color="primary">Small</Button>
+        </div>
+        <div className="row"><span className="lbl">Icon</span>
+          <IconButton icon="search" aria-label="Search" />
+          <IconButton icon="bell" variant="background" aria-label="Alerts" />
+          <IconButton icon="bookmark" variant="outlined" aria-label="Save" />
+          <IconButton icon="heart" variant="background" aria-label="Like" />
+          <IconButton icon="more-vertical" aria-label="More" />
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script>
+</body>
+</html>

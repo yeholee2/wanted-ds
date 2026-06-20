@@ -1,0 +1,22 @@
+<!-- @dsCard group="Spacing" viewport="700x160" name="Radius" subtitle="Controls 12 · cards 14–16 · modals 20 · pill" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin:0; padding:20px; background:var(--background-normal-normal); font-family:var(--font-base); }
+  .row { display:flex; gap:18px; flex-wrap:wrap; }
+  .col { text-align:center; }
+  .box { width:84px; height:64px; background:var(--blue-95); box-shadow:inset 0 0 0 1.5px var(--primary-normal); }
+  .n { font:var(--weight-semibold) var(--caption-1-size)/1.4 var(--font-base); color:var(--label-normal); margin-top:7px; }
+  .v { font:var(--weight-medium) var(--caption-2-size)/1.2 var(--font-mono); color:var(--label-alternative); }
+</style></head>
+<body>
+<div class="row">
+  <div class="col"><div class="box" style="border-radius:var(--radius-xs)"></div><div class="n">4 · xs</div><div class="v">tags</div></div>
+  <div class="col"><div class="box" style="border-radius:var(--radius-sm)"></div><div class="n">8 · sm</div><div class="v">small ctrl</div></div>
+  <div class="col"><div class="box" style="border-radius:var(--radius-md)"></div><div class="n">12 · md</div><div class="v">controls</div></div>
+  <div class="col"><div class="box" style="border-radius:var(--radius-lg)"></div><div class="n">14 · lg</div><div class="v">cards</div></div>
+  <div class="col"><div class="box" style="border-radius:var(--radius-2xl)"></div><div class="n">20 · 2xl</div><div class="v">modals</div></div>
+  <div class="col"><div class="box" style="border-radius:var(--radius-full)"></div><div class="n">full</div><div class="v">pills</div></div>
+</div>
+</body></html>

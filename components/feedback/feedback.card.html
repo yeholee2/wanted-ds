@@ -1,0 +1,58 @@
+<!-- @dsCard group="Components" viewport="700x360" name="Feedback" subtitle="Badge · Chip · Tag · Alert · Spinner" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin: 0; padding: 24px; background: var(--background-normal-normal); }
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .lbl { width: 72px; font: var(--weight-semibold) var(--label-2-size)/1 var(--font-base); color: var(--label-alternative); }
+  .stack { max-width: 460px; display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+  const { Badge, Chip, Tag, Alert, Spinner } = window.WantedDesignSystem_301682;
+  function Demo() {
+    const [active, setActive] = React.useState('all');
+    return (
+      <div>
+        <div className="row"><span className="lbl">Badge</span>
+          <Badge color="primary">정규직</Badge>
+          <Badge color="positive" variant="solid">채용중</Badge>
+          <Badge color="negative">마감임박</Badge>
+          <Badge color="cautionary">신입</Badge>
+          <Badge color="violet">AI 추천</Badge>
+          <Badge color="neutral">경력무관</Badge>
+        </div>
+        <div className="row"><span className="lbl">Chip</span>
+          {['all','frontend','backend','design'].map(k =>
+            <Chip key={k} active={active===k} onClick={()=>setActive(k)}>
+              {{all:'전체',frontend:'프론트엔드',backend:'백엔드',design:'디자인'}[k]}
+            </Chip>)}
+          <Chip leadingIcon="location" expandable>지역</Chip>
+        </div>
+        <div className="row"><span className="lbl">Tag</span>
+          <Tag>React</Tag><Tag>TypeScript</Tag>
+          <Tag color="primary" onRemove={()=>{}}>서울 · 정규직</Tag>
+        </div>
+        <div className="row"><span className="lbl">Spinner</span>
+          <Spinner size={20} /><Spinner size={28} />
+        </div>
+        <div className="stack">
+          <Alert tone="positive" title="지원 완료">지원이 정상적으로 접수되었어요.</Alert>
+          <Alert tone="cautionary" onClose={()=>{}}>마감이 3일 남았어요.</Alert>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* ============================================================
+   Wanted Design System — Webfonts
+   Base font: Pretendard JP (KR / EN / JP). Brand font: Wanted Sans.
+   NOTE: Loaded from the official open-source CDNs (orioncactus/pretendard,
+   wanteddev/wanted-sans). For production, self-host the binaries and point
+   these @font-face src urls at them.
+   ============================================================ */
+
+/* Pretendard JP Variable — the product UI typeface */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-jp-dynamic-subset.min.css");
+
+/* Wanted Sans Variable — brand / marketing display typeface */
+@import url("https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css");
+
+:root {
+  /* Family tokens — variable face first, static + system fallbacks after */
+  --font-base: "Pretendard JP Variable", "Pretendard JP", "Pretendard",
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-brand: "Wanted Sans Variable", "Wanted Sans", var(--font-base);
+  --font-mono: "SF Mono", "SFMono-Regular", ui-monospace, "Menlo", "Consolas",
+    monospace;
+
+  /* Weight tokens */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+}
